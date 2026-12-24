@@ -2,6 +2,7 @@ import { app, type BrowserWindow } from 'electron'
 import { copyFile, mkdir, stat, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import type { Published } from '@shared/project'
+import { installClaude } from './claude/account'
 import { exportFile } from './exports'
 import { onProject } from './jobs'
 import { bundledYtDlp, ffmpegPath } from './paths'
@@ -9,7 +10,21 @@ import { paths } from './pipeline/produce'
 import { must } from './proc'
 import { readJson } from './projects'
 import { createSample } from './sample'
+import { fetchCaptions, fetchInfo, fetchMedia } from './source/ytdlp'
 import { checkUpdate, installUpdate } from './update'
+
+/** Tries a real link. Sites often refuse data centres, so the outcome is only reported. */
+async function tryLink(url: string, dir: string): Promise<string> {
+  try {
+    const o = { signal: AbortSignal.timeout(180_000), cookiesFrom: '' }
+    const info = await fetchInfo(url, o)
+    const captions = await fetchCaptions(info, dir, o)
+    const video = await fetchMedia(info, 'video', dir, o, () => {})
+    return `${info.title}, ${info.duration} s, altyazı: ${captions?.format ?? 'yok'}, video: ${(await stat(video)).size} bayt`
+  } catch (e) {
+    return String(e)
+  }
+}
 
 /**
  * Release check, started with REMAKEVIDEO_SMOKE=<folder>: makes the sample
@@ -56,6 +71,17 @@ export async function smoke(dir: string, openWindow: () => BrowserWindow): Promi
     await new Promise<void>((done) => win.webContents.once('did-finish-load', () => done()))
     await new Promise((done) => setTimeout(done, 4000))
     await writeFile(join(dir, 'pencere.png'), (await win.webContents.capturePage()).toPNG())
+    // Needs the open internet and other people's servers, so it never fails the build.
+    const link = process.env.REMAKEVIDEO_SMOKE_LINK
+    if (link) {
+      const [video, claude] = await Promise.all([
+        tryLink(link, join(app.getPath('temp'), 'remakevideo-link')),
+        installClaude().then((c) => `Claude Code ${c.version} kuruldu, oturum: ${c.signedIn ? 'açık' : 'yok'}`, String)
+      ])
+      say(`bağlantı: ${video}`)
+      say(claude)
+      await writeFile(join(dir, 'internet.txt'), `${video}\n${claude}\n`)
+    }
     const published = (await readJson<Published>(at.published))!
     const result = { ok: true, version: app.getVersion(), arch: process.arch, seconds: published.duration, scenes: published.scenes.length, bytes: (await stat(at.video)).size, took: (Date.now() - started) / 1000 }
     await writeFile(join(dir, 'result.json'), JSON.stringify(result))

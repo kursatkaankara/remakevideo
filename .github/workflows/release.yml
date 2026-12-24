@@ -80,6 +80,7 @@ jobs:
         env:
           REMAKEVIDEO_SMOKE: ${{ runner.temp }}/smoke
           REMAKEVIDEO_DATA: ${{ runner.temp }}/data
+          REMAKEVIDEO_SMOKE_LINK: https://www.youtube.com/watch?v=jNQXAC9IVRw
         run: |
           "$RUNNER_TEMP/app/RemakeVideo.app/Contents/MacOS/RemakeVideo"
           vendor/darwin-${{ matrix.arch }}/ffmpeg -hide_banner -i "$REMAKEVIDEO_SMOKE/ornek.mp4" 2>&1 | tee "$REMAKEVIDEO_SMOKE/probe.txt" || true

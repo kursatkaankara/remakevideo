@@ -33,10 +33,10 @@ export async function renderScene(stage: StageWindow, payload: StagePayload & { 
     const partial = `${out}.part.mp4`
     await must('Sahne kodlanamadı', ffmpegPath(), [
       '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', listFile,
-      '-vf', `fps=${FPS},scale=-2:${height}:flags=lanczos:in_range=full:out_range=tv,format=yuv420p,tpad=stop_mode=clone:stop=${FPS * 2}`,
+      '-vf', `fps=${FPS},scale=-2:${height}:flags=lanczos:in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709,tpad=stop_mode=clone:stop=${FPS * 2}`,
       '-frames:v', String(total),
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-tune', 'animation', '-g', String(FPS * 4),
-      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-video_track_timescale', '30000',
+      '-video_track_timescale', '30000',
       partial
     ], { signal })
     await rename(partial, out)
