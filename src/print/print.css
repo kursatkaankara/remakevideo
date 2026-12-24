@@ -1,0 +1,11 @@
+body { margin: 0; font: 11pt/1.5 'Atkinson Hyperlegible Next Variable', sans-serif; color: #1b2333; }
+h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 14pt; }
+h2 { font-size: 14pt; margin: 18pt 0 5pt; break-after: avoid; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
+p, li { orphans: 2; widows: 2; }
+ul, ol { padding-left: 16pt; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; }
+th, td { border-bottom: 0.6pt solid #c9d0da; padding: 4pt 8pt 4pt 0; text-align: left; vertical-align: top; }
+code { font-family: 'Atkinson Hyperlegible Mono Variable', monospace; font-size: 0.9em; }
+pre { background: #f1f3f7; padding: 8pt; white-space: pre-wrap; }
+blockquote { margin: 8pt 0; padding-left: 10pt; border-left: 2pt solid #1d4ed0; }
