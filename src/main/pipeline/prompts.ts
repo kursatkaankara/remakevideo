@@ -43,13 +43,13 @@ compare {title, left: {heading, items: [{id, text, detail?}]}, right: {…}} –
 analogy {title, familiar, concept, pairs: [{id, familiar, concept}], limit?} – maps a familiar situation onto the new idea, part by part. "limit" says where the analogy stops being true. Extra id: limit.
 table {title, columns: [string], rows: [{id, cells: [string]}]} – at most 6 columns and 8 rows.
 flow {title, layout: "row"|"cycle", nodes: [{id, label, detail?}]} – a process of 2 to 7 stages, or a cycle.
-plot {title, x: {min, max, label?}, y: {min, max, label?}, curves: [{id, expr, label?, color?}], points: [{id, x, y, label?, color?}], guides: [{id, axis: "x"|"y", at, label?}]} – function graphs drawn accurately. "expr" is in terms of x: + - * / ^ ( ) sin cos tan asin acos atan exp ln log sqrt abs pi e. Labels here are plain text.
+plot {title, x: {min, max, label?}, y: {min, max, label?}, curves: [{id, expr, label?, color?: "c1"…"c5"}], points: [{id, x, y, label?, color?}], guides: [{id, axis: "x"|"y", at, label?}]} – function graphs drawn accurately. "expr" is in terms of x: + - * / ^ ( ) sin cos tan asin acos atan exp ln log sqrt abs pi e. Labels here are plain text.
 chart {title, kind: "bar"|"line", unit?, data: [{id, label, value}]} – real quantities, 2 to 10 values.
 code {title, language, code, marks: [{id, from, to, note?}]} – at most 18 lines. A mark is a line range to focus.
 timeline {title, events: [{id, when, text}]} – 2 to 6 events.
 frame {title, frame, caption?, marks: [{id, x, y, w, h, label?}]} – shows a still from the original video by name (such as "f012"), with boxes given as fractions of its width and height. Use it only when the original picture is itself the evidence (a photo, an experiment, a map, a real screen) and cannot be redrawn better.
 misconception {title, wrong, right, why} – ids: wrong, right, why.
-recap {title, center, nodes: [{id, text, detail?}]} – closes a chapter or lesson: the central idea and 2 to 6 ideas that hang on it. The title is the takeaway, not the word "summary".
+recap {title, center, nodes: [{id, text, detail?}]} – closes a chapter or lesson: the central idea and 2 to 6 ideas that hang on it. Extra id: center. The title is the takeaway, not the word "summary".
 quiz {question, options?: [{id, text}], answer, explanation, think, reveal} – beats ask the question; the video then stays silent for "think" seconds (4 to 15, by difficulty); then "reveal" is spoken while the answer appears. With "options" (2 to 4), "answer" is the id of the correct one; without them it is the model answer. "explanation" is on-screen text: one line on why it is right. "reveal" explains the reasoning and why the tempting wrong option fails.
 
 SVG rules for diagram scenes

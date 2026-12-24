@@ -40,6 +40,14 @@ describe('checkScene', () => {
     code.marks[0].to = 99
     expect(checkScene(code).problems.join()).toContain('99')
   })
+  it('forgives colours written another way', () => {
+    const plot = find('plot')
+    plot.curves[0].color = 'var(--c3)'
+    plot.points[0].color = 'yellow'
+    const { scene, problems } = checkScene(plot)
+    expect(problems).toEqual([])
+    expect(scene).toMatchObject({ curves: [{ color: 'c3' }, {}], points: [{ color: undefined }] })
+  })
   it('rejects unknown types', () => {
     expect(checkScene({ type: 'dance' }).scene).toBeNull()
   })

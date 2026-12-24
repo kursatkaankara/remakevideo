@@ -79,7 +79,7 @@ export function sceneHtml(scene: Scene, ctx: SceneContext): string {
         <div class="right" ${attr('right')}><b>${ctx.labels.right}</b><p>${rich(scene.right)}</p></div>
         <p class="why" ${attr('why')}>${rich(scene.why)}</p></div>`
     case 'recap':
-      return `${head(scene.title)}<div class="s-recap"><div class="hub"><p>${rich(scene.center)}</p></div><div class="nodes">${scene.nodes
+      return `${head(scene.title)}<div class="s-recap"><div class="hub" ${attr('center')}><p>${rich(scene.center)}</p></div><div class="nodes">${scene.nodes
         .map((n) => `<div class="node" ${attr(n.id)}><b>${rich(n.text)}</b>${n.detail ? `<p>${rich(n.detail)}</p>` : ''}</div>`)
         .join('')}</div></div>`
     case 'quiz':

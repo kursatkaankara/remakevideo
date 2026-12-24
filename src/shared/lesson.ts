@@ -20,7 +20,8 @@ export const beatSchema = z.object({
 
 const base = { id, beats: z.array(beatSchema).min(1) }
 const item = z.object({ id, text, detail: z.string().optional() })
-const color = z.enum(['c1', 'c2', 'c3', 'c4', 'c5']).optional()
+/** Tolerates `var(--c2)`; any other colour falls back to the automatic one. */
+const color = z.preprocess((v) => (typeof v === 'string' ? /c[1-5]/.exec(v)?.[0] : undefined), z.enum(['c1', 'c2', 'c3', 'c4', 'c5']).optional())
 
 export const sceneSchemas = {
   title: z.object({ ...base, type: z.literal('title'), kicker: z.string().optional(), title: text, subtitle: z.string().optional() }),
@@ -258,7 +259,7 @@ export function sceneIds(scene: Scene): string[] {
     case 'misconception':
       return ['wrong', 'right', 'why']
     case 'recap':
-      return scene.nodes.map((n) => n.id)
+      return ['center', ...scene.nodes.map((n) => n.id)]
     case 'quiz':
       return (scene.options ?? []).map((o) => o.id)
   }
