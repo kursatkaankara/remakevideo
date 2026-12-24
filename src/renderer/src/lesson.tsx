@@ -63,16 +63,19 @@ const Cost = ({ project }: { project: Project }): ReactNode =>
 
 const Steps = ({ project }: { project: Project }): ReactNode => (
   <ol className="steps">
-    {project.steps.map((s) => (
-      <li key={s.id} className={s.state}>
-        <span className="mark">{s.state === 'done' ? <Icon name="check" size={15} /> : s.state === 'running' ? <span className="spin" /> : null}</span>
-        <div>
-          <h3>{STEPS.find((x) => x.id === s.id)?.label}</h3>
-          {s.detail && <p>{s.detail}</p>}
-          {s.state === 'running' && s.fraction > 0 && <Bar value={s.fraction} />}
-        </div>
-      </li>
-    ))}
+    {project.steps.map((s) => {
+      const state = s.state === 'running' && project.status !== 'running' ? 'waiting' : s.state
+      return (
+        <li key={s.id} className={state}>
+          <span className="mark">{state === 'done' ? <Icon name="check" size={15} /> : state === 'running' ? <span className="spin" /> : null}</span>
+          <div>
+            <h3>{STEPS.find((x) => x.id === s.id)?.label}</h3>
+            {s.detail && state !== 'waiting' && <p>{s.detail}</p>}
+            {state === 'running' && s.fraction > 0 && <Bar value={s.fraction} />}
+          </div>
+        </li>
+      )
+    })}
   </ol>
 )
 

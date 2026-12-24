@@ -23,6 +23,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { arch: arm64, runner: macos-latest }
@@ -45,14 +46,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-      - name: ffmpeg önbelleği
-        uses: actions/cache@v5
+      # ffmpeg yalnızca betiği değişince yeniden derlenir.
+      - uses: actions/cache/restore@v5
+        id: ffmpeg
         with:
           path: vendor/darwin-${{ matrix.arch }}/ffmpeg
           key: ffmpeg-${{ matrix.arch }}-${{ hashFiles('scripts/build-ffmpeg.sh') }}
-      - if: matrix.arch == 'x64'
+      - if: matrix.arch == 'x64' && steps.ffmpeg.outputs.cache-hit != 'true'
         run: brew list nasm >/dev/null 2>&1 || brew install nasm
       - run: npm run vendor
+      - uses: actions/cache/save@v5
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        with:
+          path: vendor/darwin-${{ matrix.arch }}/ffmpeg
+          key: ${{ steps.ffmpeg.outputs.cache-primary-key }}
 
       - name: Uygulamayı paketle
         run: |
