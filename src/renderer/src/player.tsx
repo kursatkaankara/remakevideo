@@ -101,6 +101,7 @@ export function Player({ src, version, published, theme, active, onTime, onFinis
       else if (e.key === 'ArrowRight') seek(Math.min(duration - 0.1, v.currentTime + 5))
       else if (e.key === 'f') void full()
       else if (e.key === 'c') setCaptions((c) => !c)
+      else if (e.key === 'Escape' && document.fullscreenElement) void document.exitFullscreen()
       else return
       e.preventDefault()
     }
@@ -165,7 +166,13 @@ export function Player({ src, version, published, theme, active, onTime, onFinis
           </div>
         )}
       </div>
-      <div className="controls">
+      <div
+        className="controls"
+        onClick={(e) => {
+          // After a mouse click the space bar should play or pause, not press the same button again.
+          if (e.detail > 0 && document.activeElement instanceof HTMLElement && document.activeElement.matches('button, [type=checkbox]')) document.activeElement.blur()
+        }}
+      >
         <div className="scrub">
           {chapters.map((c) => (
             <span key={c.id} title={c.title} style={{ flexGrow: c.end - c.start }}>
