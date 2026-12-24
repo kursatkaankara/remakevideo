@@ -14,7 +14,7 @@ Ders videosunun bağlantısını yapıştırırsın, uygulama aynı konuyu öğr
    ```
 
    Terminal yerine Sistem Ayarları → Gizlilik ve Güvenlik bölümündeki “Yine de Aç” düğmesi de olur.
-3. Uygulamada **Claude’a bağlan** düğmesine bas ve açılan sayfada hesabınla giriş yap. Bir kez yeter.
+3. Uygulamanın ilk ekranında **Claude Code’u kur** düğmesine, ardından **Tarayıcıda giriş yap** düğmesine bas ve Claude hesabınla izin ver. Bir kez yeter.
 
 Yeni sürümler uygulamanın içinden tek tıkla kurulur.
 

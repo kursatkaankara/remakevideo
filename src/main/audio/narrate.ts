@@ -34,7 +34,8 @@ export async function narrate(line: string, o: Pick<LessonOptions, 'voice' | 'sp
     const partial = `${file}.part.wav`
     const [engine, name] = [o.voice.slice(0, o.voice.indexOf(':')), o.voice.slice(o.voice.indexOf(':') + 1)]
     if (engine === 'system') {
-      await must('macOS sesi üretilemedi', '/usr/bin/say', ['-v', name, '-r', String(Math.round(175 * o.speed)), '--file-format=WAVE', `--data-format=LEI16@${RATE}`, '-o', partial, text], { signal })
+      // Read from standard input, so a line that starts with a minus sign is not taken for an option.
+      await must('macOS sesi üretilemedi', '/usr/bin/say', ['-f', '-', '-v', name, '-r', String(Math.round(175 * o.speed)), '--file-format=WAVE', `--data-format=LEI16@${RATE}`, '-o', partial], { signal, input: text })
     } else {
       const model = await ensureModel(VOICE, signal)
       await speech<number>({ op: 'synth', model, text, language: o.language, speaker: Number(name) || 0, speed: o.speed, out: partial }, signal)

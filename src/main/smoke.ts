@@ -12,6 +12,7 @@ import { readJson } from './projects'
 import { createSample } from './sample'
 import { fetchCaptions, fetchInfo, fetchMedia } from './source/ytdlp'
 import { checkUpdate, installUpdate } from './update'
+import { previewVoice, systemVoices } from './voices'
 
 /** Tries a real link. Sites often refuse data centres, so the outcome is only reported. */
 async function tryLink(url: string, dir: string): Promise<string> {
@@ -50,6 +51,11 @@ export async function smoke(dir: string, openWindow: () => BrowserWindow): Promi
     const say = (s: string): void => console.log(`[smoke ${((Date.now() - started) / 1000).toFixed(0)}s] ${s}`)
     say((await must('ffmpeg', ffmpegPath(), ['-version'])).stdout.split('\n')[0])
     say(`yt-dlp ${(await must('yt-dlp', bundledYtDlp(), ['--version'])).stdout.trim()}`)
+    if (process.platform === 'darwin') {
+      const [turkish, english] = [await systemVoices('tr'), await systemVoices('en')]
+      say(`macOS sesleri: ${turkish.map((v) => v.name).join(', ') || 'Türkçe yok'}; İngilizce ${english.length}`)
+      await previewVoice({ voice: (turkish[0] ?? english[0]).id, speed: 1.1, language: 'tr' })
+    }
     let shown = ''
     const finished = new Promise<string>((resolve, reject) =>
       onProject((p) => {
