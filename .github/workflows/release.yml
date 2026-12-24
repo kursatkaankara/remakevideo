@@ -125,12 +125,14 @@ jobs:
           mkdir files
           cp parts/uygulama-*/* files/
           cp parts/deneme-arm64/ornek.mp4 files/Ornek-ders.mp4
+          cp parts/deneme-arm64/notlar.pdf files/Ornek-notlar.pdf
+          cp parts/deneme-arm64/pencere.png files/Ekran-goruntusu.png
           previous="$(git describe --tags --abbrev=0 --match 'v1.0.*' 2>/dev/null || true)"
           {
             echo "**Apple silicon (M1 ve sonrası):** \`RemakeVideo-$VERSION-arm64.dmg\`"
             echo "**Intel Mac:** \`RemakeVideo-$VERSION-x64.dmg\`"
             echo
-            echo "macOS 13 ya da daha yenisi gerekir. \`Ornek-ders.mp4\`, bu sürümün ürettiği örnek derstir."
+            echo "macOS 13 ya da daha yenisi gerekir. \`Ornek-ders.mp4\` ve \`Ornek-notlar.pdf\`, bu sürümün ürettiği örnek ders ile notlarıdır."
             echo
             cat .github/kurulum.md
             echo

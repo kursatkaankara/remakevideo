@@ -38,7 +38,10 @@ export async function smoke(dir: string, openWindow: () => BrowserWindow): Promi
     delete process.env.REMAKEVIDEO_SMOKE
     try {
       console.log('[update]', await checkUpdate())
-      await installUpdate((text) => console.log('[update]', text))
+      let shown = ''
+      await installUpdate((text) => {
+        if (text !== shown) console.log('[update]', (shown = text))
+      })
     } catch (e) {
       console.error('[update]', e)
       app.exit(1)
