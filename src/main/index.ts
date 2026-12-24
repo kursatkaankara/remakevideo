@@ -47,7 +47,7 @@ const handlers: Handlers = {
     return r.filePaths[0] ?? null
   },
   createProject,
-  createSample,
+  createSample: () => createSample(),
   projects: listProjects,
   resume,
   stop,

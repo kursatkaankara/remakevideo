@@ -257,7 +257,7 @@ const complete = (draft: Draft, id: string): Scene => ({ ...draft, id, beats: dr
 export const sampleScenes = (): Scene[][] => chapters.map((c, i) => c.scenes.map((s, k) => complete(s, `c${i + 1}-s${k + 1}`)))
 export const sampleStudy = study
 
-export async function createSample(): Promise<string> {
+export async function createSample(count = chapters.length): Promise<string> {
   const id = randomUUID().slice(0, 8)
   const at = paths(id)
   await mkdir(at.chapters, { recursive: true })
@@ -269,12 +269,12 @@ export async function createSample(): Promise<string> {
     keyTerms: [],
     misconceptions: [],
     corrections: [],
-    chapters: chapters.map((c, i) => ({ id: `c${i + 1}`, title: c.title, goal: c.goal, minutes: 1.2, ranges: [], mustCover: [], visuals: [], frames: [] }))
+    chapters: chapters.slice(0, count).map((c, i) => ({ id: `c${i + 1}`, title: c.title, goal: c.goal, minutes: 1.2, ranges: [], mustCover: [], visuals: [], frames: [] }))
   }
   await writeJson(at.plan, plan)
   await writeJson(at.study, study)
   await writeJson(at.transcript, [{ start: 0, end: 1, text: plan.summary }])
-  await Promise.all(sampleScenes().map((scenes, i) => writeJson(join(at.chapters, `c${i + 1}.json`), scenes)))
+  await Promise.all(sampleScenes().slice(0, count).map((scenes, i) => writeJson(join(at.chapters, `c${i + 1}.json`), scenes)))
   const { voice, speed, theme, height } = getSettings().options
   const project: Project = {
     id,

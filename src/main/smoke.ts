@@ -69,7 +69,7 @@ export async function smoke(dir: string, openWindow: () => BrowserWindow): Promi
         if (p.status === 'failed' || p.status === 'stopped') reject(new Error(p.error ?? p.status))
       })
     )
-    const id = await Promise.all([finished, createSample()]).then(([done]) => done)
+    const id = await Promise.all([finished, createSample(Number(process.env.REMAKEVIDEO_SMOKE_CHAPTERS) || undefined)]).then(([done]) => done)
     const at = paths(id)
     await copyFile(at.video, join(dir, 'ornek.mp4'))
     await copyFile(at.poster, join(dir, 'ornek.jpg'))
