@@ -15,7 +15,7 @@ import { createSample } from './sample'
 import { getSettings, saveSettings } from './settings'
 import { smoke } from './smoke'
 import { checkUpdate, installUpdate } from './update'
-import { previewVoice, systemVoices } from './voices'
+import { elevenVoices, previewVoice, saveElevenKey, systemVoices } from './voices'
 
 type Handlers = { [K in ApiName]: (...args: Parameters<Api[K]>) => ReturnType<Api[K]> | Promise<ReturnType<Api[K]>> }
 
@@ -71,6 +71,8 @@ const handlers: Handlers = {
   cardCounts,
 
   systemVoices,
+  elevenVoices,
+  saveElevenKey,
   previewVoice,
 
   version: () => app.getVersion(),

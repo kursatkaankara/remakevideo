@@ -4,7 +4,7 @@ import { contextBridge, ipcRenderer, webUtils } from 'electron'
 const names: (keyof import('@shared/api').Api)[] = [
   'settings', 'saveSettings', 'claudeStatus', 'installClaude', 'signIn', 'cancelSignIn', 'signInTerminal', 'saveKey', 'testClaude',
   'inspect', 'pickVideo', 'createProject', 'createSample', 'projects', 'resume', 'stop', 'remove', 'published', 'revise', 'restyle',
-  'exportFile', 'reveal', 'dueCards', 'cardIntervals', 'rateCard', 'cardCounts', 'systemVoices', 'previewVoice',
+  'exportFile', 'reveal', 'dueCards', 'cardIntervals', 'rateCard', 'cardCounts', 'systemVoices', 'elevenVoices', 'saveElevenKey', 'previewVoice',
   'version', 'checkUpdate', 'installUpdate', 'openLink'
 ]
 

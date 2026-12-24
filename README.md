@@ -46,9 +46,13 @@ Beğenmediğin sahneyi bir cümleyle tarif edip yalnızca onu yeniden yazdırabi
 1. **yt-dlp** videoyu ve altyazıyı alır. Altyazı yoksa konuşma Mac’inde yazıya dökülür.
 2. Slayt ve tahta değişimleri bulunur, önemli kareler seçilir.
 3. **Claude** ders planını kurar, sahneleri yazar, çizilen sahneye bakıp hatalı olanı düzeltir.
-4. Anlatım Mac’inde seslendirilir, sahneler çizilir ve **ffmpeg** ile MP4 olur.
+4. Anlatım Mac’inde ya da istersen **ElevenLabs** ile seslendirilir, sahneler çizilir ve **ffmpeg** ile MP4 olur.
 
-Video, ses ve konuşma tanıma Mac’inde işlenir. Claude’a yalnızca konuşma metni ve seçilen kareler gider.
+Video, ses ve konuşma tanıma Mac’inde işlenir. Claude’a yalnızca konuşma metni ve seçilen kareler gider. Anlatıcı olarak ElevenLabs sesi seçersen anlatım metni ElevenLabs’e de gönderilir.
+
+### ElevenLabs ile seslendirme
+
+Ayarlar → Seslendirme bölümüne ElevenLabs API anahtarını ekle; hesabındaki sesler anlatıcı listesinde görünür. Hazır bir dersi de “Ses ve görünüm” menüsünden yeni sesle yeniden seslendirebilirsin. Kullanım ElevenLabs kredinden düşer; konuşma hızını değiştirmek yeniden kredi harcamaz.
 
 ### Claude bağlantısı
 

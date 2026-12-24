@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto'
 import { copyFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { languageOf, type LessonOptions } from '@shared/options'
+import type { ElevenVoice, Settings } from '@shared/api'
+import { DEFAULT_OPTIONS, languageOf, type LessonOptions } from '@shared/options'
+import { listVoices } from './audio/eleven'
 import { narrate } from './audio/narrate'
 import { dataDir } from './paths'
 import { run } from './proc'
+import { getElevenKey, getSettings, saveSettings, storeElevenKey } from './settings'
 
 const SAMPLE: Record<string, string> = {
   tr: 'Merhaba! Bugün birlikte yeni bir konu öğreneceğiz. Önce kısa bir soruyla başlayalım.',
@@ -26,6 +29,21 @@ export async function systemVoices(language: string): Promise<{ id: string; name
     })
     .sort((a, b) => Number(/premium|enhanced/i.test(b)) - Number(/premium|enhanced/i.test(a)))
     .map((name) => ({ id: `system:${name}`, name }))
+}
+
+export async function elevenVoices(language: string): Promise<ElevenVoice[]> {
+  const key = getElevenKey()
+  return key ? listVoices(key, language) : []
+}
+
+export async function saveElevenKey(value: string): Promise<Settings> {
+  const key = value.trim()
+  if (/[^\x21-\x7e]/.test(key)) throw new Error('Bu bir ElevenLabs anahtarına benzemiyor. Anahtarı yeniden kopyala.')
+  if (key) await listVoices(key, getSettings().options.language)
+  storeElevenKey(key || null)
+  const { options } = getSettings()
+  // Without the key its voices cannot speak, so new lessons go back to the built-in narrator.
+  return !key && options.voice.startsWith('eleven:') ? saveSettings({ options: { ...options, voice: DEFAULT_OPTIONS.voice } }) : getSettings()
 }
 
 export async function previewVoice(o: Pick<LessonOptions, 'voice' | 'speed' | 'language'>): Promise<string> {

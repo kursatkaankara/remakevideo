@@ -54,6 +54,28 @@ export function trimSilence(samples: Float32Array, rate = RATE, threshold = 0.00
   return samples.subarray(Math.max(0, a - margin), Math.min(samples.length, b + margin))
 }
 
+/** Brings speech to one loudness, so every narrator sits equally well next to the cues. */
+export function level(samples: Float32Array, rate = RATE, target = 0.079, ceiling = 0.89): Float32Array {
+  const frame = Math.round(rate * 0.02)
+  let sum = 0
+  let count = 0
+  let peak = 0
+  for (let at = 0; at + frame <= samples.length; at += frame) {
+    let power = 0
+    for (let i = at; i < at + frame; i++) {
+      power += samples[i] * samples[i]
+      peak = Math.max(peak, Math.abs(samples[i]))
+    }
+    // Pauses do not count towards loudness.
+    if (power / frame < 1e-4) continue
+    sum += power
+    count += frame
+  }
+  if (!count) return samples
+  const gain = Math.min(target / Math.sqrt(sum / count), ceiling / peak)
+  return samples.map((v) => v * gain)
+}
+
 export function toPcm16(samples: Float32Array): Buffer {
   const out = Buffer.alloc(samples.length * 2)
   for (let i = 0; i < samples.length; i++) out.writeInt16LE(Math.round(Math.max(-1, Math.min(1, samples[i])) * 32767), i * 2)

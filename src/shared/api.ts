@@ -11,6 +11,8 @@ export interface Settings {
   model: ModelChoice
   /** Browser whose YouTube session the downloader may use, or ''. */
   cookiesFrom: string
+  /** Whether an ElevenLabs key is saved. Changed only by `saveElevenKey`. */
+  readonly elevenLabs: boolean
   options: LessonOptions
 }
 
@@ -23,6 +25,13 @@ export interface ClaudeStatus {
   hasKey: boolean
   /** True when lessons can be made right now with the chosen provider. */
   ready: boolean
+}
+
+export interface ElevenVoice {
+  id: string
+  name: string
+  /** True when the voice's own language is the lesson's language. */
+  native: boolean
 }
 
 export interface DueCard {
@@ -74,6 +83,10 @@ export interface Api {
   cardCounts: () => Record<string, { due: number; total: number }>
 
   systemVoices: (language: string) => { id: string; name: string }[]
+  /** Voices in the user's ElevenLabs account; none when no key is saved. */
+  elevenVoices: (language: string) => ElevenVoice[]
+  /** Checks and stores the ElevenLabs key; an empty one removes it. */
+  saveElevenKey: (key: string) => Settings
   previewVoice: (options: Pick<LessonOptions, 'voice' | 'speed' | 'language'>) => string
 
   version: () => string

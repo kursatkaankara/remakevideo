@@ -3,6 +3,7 @@ import type { ModelChoice } from '@shared/api'
 import { Connect } from './connect'
 import { api, saveSettings, set, useApp } from './store'
 import { Button, Select } from './ui'
+import { ElevenLabs } from './voice'
 
 const MODELS: { id: ModelChoice; name: string }[] = [
   { id: 'opus', name: 'Opus (önerilen)' },
@@ -29,6 +30,9 @@ export function SettingsPage(): ReactNode {
           </option>
         ))}
       </Select>
+
+      <h2>Seslendirme</h2>
+      <ElevenLabs />
 
       <h2>Video kaynağı</h2>
       <p className="muted">YouTube bazen robot olmadığını doğrulamanı ister ya da video oturum gerektirir. O zaman, YouTube’da oturum açtığın tarayıcıyı seç.</p>

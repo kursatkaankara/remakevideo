@@ -4,13 +4,15 @@ import { join } from 'node:path'
 import type { Settings } from '@shared/api'
 import { DEFAULT_OPTIONS } from '@shared/options'
 
-interface Stored extends Settings {
+interface Stored extends Omit<Settings, 'elevenLabs'> {
   /** API key encrypted with a key that macOS keeps in the Keychain. */
   secret: string | null
+  /** The ElevenLabs key, encrypted the same way. */
+  elevenSecret: string | null
 }
 
 const file = (): string => join(app.getPath('userData'), 'settings.json')
-const initial = (): Stored => ({ provider: null, model: 'opus', cookiesFrom: '', options: DEFAULT_OPTIONS, secret: null })
+const initial = (): Stored => ({ provider: null, model: 'opus', cookiesFrom: '', options: DEFAULT_OPTIONS, secret: null, elevenSecret: null })
 
 let cache: Stored | null = null
 
@@ -34,8 +36,8 @@ function store(change: Partial<Stored>): void {
 }
 
 export function getSettings(): Settings {
-  const { provider, model, cookiesFrom, options } = stored()
-  return { provider, model, cookiesFrom, options }
+  const { provider, model, cookiesFrom, options, elevenSecret } = stored()
+  return { provider, model, cookiesFrom, options, elevenLabs: elevenSecret !== null }
 }
 
 export function saveSettings(change: Partial<Settings>): Settings {
@@ -46,12 +48,15 @@ export function saveSettings(change: Partial<Settings>): Settings {
 
 export const hasKey = (): boolean => stored().secret !== null
 
-export function getKey(): string | null {
-  const { secret } = stored()
-  return secret ? safeStorage.decryptString(Buffer.from(secret, 'base64')) : null
+const open = (secret: string | null): string | null => (secret ? safeStorage.decryptString(Buffer.from(secret, 'base64')) : null)
+
+function seal(key: string | null): string | null {
+  if (key && !safeStorage.isEncryptionAvailable()) throw new Error('macOS Anahtar Zinciri kullanılamıyor, anahtar güvenle saklanamadı.')
+  return key ? safeStorage.encryptString(key).toString('base64') : null
 }
 
-export function saveKey(key: string | null): void {
-  if (key && !safeStorage.isEncryptionAvailable()) throw new Error('macOS Anahtar Zinciri kullanılamıyor, anahtar güvenle saklanamadı.')
-  store({ secret: key ? safeStorage.encryptString(key).toString('base64') : null })
-}
+export const getKey = (): string | null => open(stored().secret)
+export const saveKey = (key: string | null): void => store({ secret: seal(key) })
+
+export const getElevenKey = (): string | null => open(stored().elevenSecret)
+export const storeElevenKey = (key: string | null): void => store({ elevenSecret: seal(key) })

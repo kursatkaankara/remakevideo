@@ -110,7 +110,7 @@ export interface LessonOptions {
   minutes: number | null
   level: Level
   language: string
-  /** `neural:<0-9>` for the built-in narrator or `system:<name>` for a macOS voice. */
+  /** `neural:<0-9>` for the built-in narrator, `system:<name>` for a macOS voice or `eleven:<id>` for one from ElevenLabs. */
   voice: string
   speed: number
   theme: ThemeId
